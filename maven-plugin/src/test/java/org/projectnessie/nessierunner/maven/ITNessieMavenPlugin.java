@@ -37,10 +37,9 @@ class ITNessieMavenPlugin {
         .isFailure()
         .out()
         .error()
-        .anyMatch(
-            s ->
-                s.contains(
-                    "Either appArtifactId or executableJar config option must be specified, prefer appArtifactId"));
+        .anyMatch(s ->
+            s.contains(
+                "Either appArtifactId or executableJar config option must be specified, prefer appArtifactId"));
   }
 
   @MavenTest
@@ -63,10 +62,9 @@ class ITNessieMavenPlugin {
         .isSuccessful()
         .out()
         .info()
-        .anyMatch(
-            s ->
-                s.matches(
-                    "Starting process: .*-jar .*/nessie-quarkus-.*-runner.jar, additional env: .*HELLO=world.*"))
+        .anyMatch(s ->
+            s.matches(
+                "Starting process: .*-jar .*/nessie-quarkus-.*-runner.jar, additional env: .*HELLO=world.*"))
         .anyMatch(s -> s.matches("Starting process: .*java.* -Dfoo=bar .*"))
         .anyMatch(s -> s.matches("Starting process: .*java.* -Dquarkus.http.port=0 .*"))
         .anyMatch(s -> s.matches("Quarkus application stopped."));
