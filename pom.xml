@@ -807,7 +807,8 @@ limitations under the License.
               <compilerArgs combine.children="append">
                 <arg>-XDcompilePolicy=simple</arg>
                 <arg>-Xplugin:ErrorProne -XepExcludedPaths:.*/target/generated-*sources/.*</arg>
-                <arg>--should-stop=ifError=FLOW</arg>
+		<arg>--should-stop=ifError=FLOW</arg>
+		<arg>-XDaddTypeAnnotationsToSymbol=true</arg>
               </compilerArgs>
               <annotationProcessorPaths combine.children="append">
                 <path>
