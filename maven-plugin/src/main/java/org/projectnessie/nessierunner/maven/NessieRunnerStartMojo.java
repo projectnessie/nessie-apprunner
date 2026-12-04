@@ -156,17 +156,16 @@ public class NessieRunnerStartMojo extends AbstractNessieRunnerMojo {
             .map(tc -> tc.findTool("java"))
             .filter(Objects::nonNull)
             .findFirst()
-            .orElseGet(
-                () -> {
-                  getLog()
-                      .debug(
-                          String.format(
-                              "... using JavaVM as Maven toolkit returned no toolchain "
-                                  + "for type==jdk and version==%d",
-                              javaVersion));
-                  JavaVM javaVM = JavaVM.findJavaVM(javaVersion);
-                  return javaVM != null ? javaVM.getJavaExecutable().toString() : null;
-                });
+            .orElseGet(() -> {
+              getLog()
+                  .debug(
+                      String.format(
+                          "... using JavaVM as Maven toolkit returned no toolchain "
+                              + "for type==jdk and version==%d",
+                          javaVersion));
+              JavaVM javaVM = JavaVM.findJavaVM(javaVersion);
+              return javaVM != null ? javaVM.getJavaExecutable().toString() : null;
+            });
     if (javaExecutable == null) {
       throw new MojoExecutionException(noJavaVMMessage(javaVersion));
     }
