@@ -189,8 +189,8 @@
             <artifactId>javax.annotation-api</artifactId>
           </exclusion>
           <exclusion>
-            <artifactId>javax.inject</artifactId>
             <groupId>javax.inject</groupId>
+            <artifactId>javax.inject</artifactId>
           </exclusion>
         </exclusions>
       </dependency>
@@ -215,12 +215,12 @@
             <artifactId>javax.inject</artifactId>
           </exclusion>
           <exclusion>
-            <artifactId>checker-qual</artifactId>
             <groupId>org.checkerframework</groupId>
+            <artifactId>checker-qual</artifactId>
           </exclusion>
           <exclusion>
-            <artifactId>slf4j-api</artifactId>
             <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
           </exclusion>
         </exclusions>
       </dependency>
@@ -382,7 +382,7 @@
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>tidy-maven-plugin</artifactId>
-          <version>1.4.1</version>
+          <version>1.5.0</version>
         </plugin>
         <plugin>
           <groupId>org.jacoco</groupId>
