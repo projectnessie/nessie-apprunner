@@ -107,10 +107,4 @@ jobs:
         # Push directly using the remote repo URL, which includes the secret so this job can push to the repo
         UPSTREAM="https://${{ secrets.NESSIE_BUILDER }}@github.com/${GITHUB_REPOSITORY}.git"
 
-        # Move the default auth settings in ~/.gitconfig out of the way, so the git-push can use the token
-        git config --rename-section http.https://github.com/ http.https://save.github.com/
-
         git push --no-verify "${UPSTREAM}" HEAD:${GITHUB_REF} ${GIT_TAG}
-
-        # Move the default auth settings in ~/.gitconfig back
-        git config --rename-section http.https://save.github.com/ http.https://github.com/
