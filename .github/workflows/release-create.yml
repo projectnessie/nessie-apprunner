@@ -65,7 +65,10 @@ jobs:
 
     ### BEGIN runner setup
     - name: Checkout
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # The release is pushed with a different token, see below.
+        persist-credentials: false
     - name: Setup Java, Maven, Gradle
       uses: ./.github/actions/dev-tool-java
     ### END runner setup
